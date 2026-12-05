@@ -1,0 +1,37 @@
+{
+  "id": "t20-exploracao-masmorras",
+  "title": "T20 — Exploração de Masmorras",
+  "description": "Regras opcionais de exploração de masmorras de Tormenta20: categoria de ruído do grupo (dado de encontro), passagem do tempo em segmentos e cenas e rolagem de encontro aleatório, num painel flutuante que o mestre mostra ou oculta para toda a mesa. Tormenta20 e os textos dos livros são protegidos por direitos autorais da Jambô Editora: uso pessoal, não compartilhe.",
+  "version": "0.1.0",
+  "authors": [
+    {
+      "name": "Paulo Lima"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "tormenta20",
+        "type": "system"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/main.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ],
+  "socket": true
+}

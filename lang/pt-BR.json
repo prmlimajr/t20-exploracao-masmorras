@@ -1,0 +1,81 @@
+{
+	"T20EM": {
+		"Titulo": "Exploração da masmorra",
+		"SistemaIncompativel": "T20 — Exploração de Masmorras foi feito para o sistema Tormenta20.",
+		"SemMestre": "Nenhum mestre conectado para registrar a alteração.",
+		"Rodape": "Ao concluir a cena, confira os efeitos e as fontes de luz.",
+		"Hero": {
+			"Sobretitulo": "Painel do grupo / Em exploração",
+			"Titulo": "Exploração da masmorra",
+			"Subtitulo": "Controle o tempo. Escute os ecos. Prepare o próximo passo."
+		},
+		"Controles": {
+			"Painel": "Painel de exploração da masmorra",
+			"Exibir": "Mostrar/ocultar painel de exploração para todos"
+		},
+		"Niveis": {
+			"silencioso": {
+				"Nome": "Silencioso",
+				"Descricao": "Sem conversa, meio deslocamento e Furtividade CD 20."
+			},
+			"padrao": {
+				"Nome": "Padrão",
+				"Descricao": "O grupo conversa e caminha em tom baixo."
+			},
+			"barulhento": {
+				"Nome": "Barulhento",
+				"Descricao": "Vozes altas, música ou portas forçadas."
+			},
+			"estrondoso": {
+				"Nome": "Estrondoso",
+				"Descricao": "Explosões e estrondos ecoam pela masmorra."
+			}
+		},
+		"Ruido": {
+			"Titulo": "Ruídos & barulho",
+			"Nota": "O ruído afeta o encontro do próximo local."
+		},
+		"Tempo": {
+			"Titulo": "Passagem do tempo",
+			"Cena": "Cena",
+			"Segmentos": "segmentos",
+			"Restantes": "{n} restantes",
+			"Nota": "6 segmentos completam uma cena e encerram os efeitos com duração de cena.",
+			"Voltar": "Desfazer um segmento",
+			"Reiniciar": "Reiniciar contagem",
+			"ReiniciarConfirma": "Voltar para a cena 01 com 00 segmentos?",
+			"Acoes": {
+				"curta": "Curta",
+				"curtaDica": "Ação curta: passar ou explorar um corredor, escutar atrás de uma porta.",
+				"longa": "Longa",
+				"longaDica": "Ação longa: passar ou explorar uma sala, cuidados prolongados, identificar item, montar acampamento.",
+				"muitoLonga": "Muito longa",
+				"muitoLongaDica": "Ação muito longa: algumas horas ou parte do dia (uma cena inteira)."
+			}
+		},
+		"Encontro": {
+			"Titulo": "Encontro aleatório",
+			"Descricao": "Role ao entrar em uma sala ou corredor.",
+			"Regra": "resultado 1 indica encontro.",
+			"Rolar": "Rolar encontro",
+			"Nenhuma": "Nenhuma rolagem neste local.",
+			"UltimaSim": "Última: {total} em 1d{dado} ({usuario}) · encontro!",
+			"UltimaNao": "Última: {total} em 1d{dado} ({usuario}) · sem encontro."
+		},
+		"Chat": {
+			"RolagemTitulo": "Rolagem de encontro",
+			"Encontro": "Encontro!",
+			"SemEncontro": "Nenhum encontro.",
+			"CenaPassou": "Uma cena se passou",
+			"CenasPassaram": "{n} cenas se passaram",
+			"CenaTexto": "Efeitos com duração de cena terminam. Fontes de luz se apagam: acendam outra tocha, gastem óleo ou lancem outra magia.",
+			"AgoraCena": "Agora: cena {cena}"
+		},
+		"Config": {
+			"JogadoresAlteram": "Jogadores alteram ruído e tempo",
+			"JogadoresAlteramDica": "Permite que os jogadores mudem a categoria de ruído e marquem os segmentos (o livro sugere que um jogador controle a passagem do tempo). Desligado, só o mestre altera; os jogadores sempre podem rolar o encontro.",
+			"VoltarAoPadrao": "Ruído volta para padrão após a rolagem",
+			"VoltarAoPadraoDica": "Depois de cada rolagem de encontro a categoria volta para padrão, a menos que o grupo continue fazendo barulho (ou em silêncio)."
+		}
+	}
+}

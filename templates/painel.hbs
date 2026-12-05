@@ -1,0 +1,87 @@
+<div class="t20em-painel nivel-{{ruido.id}}">
+	<header class="t20em-hero" style="--t20em-imagem: url('{{imagem}}')">
+		<p class="t20em-sobretitulo">{{localize "T20EM.Hero.Sobretitulo"}}</p>
+		<h1>{{localize "T20EM.Hero.Titulo"}}</h1>
+		<p class="t20em-subtitulo">{{localize "T20EM.Hero.Subtitulo"}}</p>
+	</header>
+
+	<div class="t20em-corpo">
+		{{!-- Ruídos & barulho --}}
+		<section class="t20em-card t20em-ruido">
+			<div class="t20em-card-topo">
+				<h2><i class="fa-solid fa-volume-low"></i> {{localize "T20EM.Ruido.Titulo"}}</h2>
+				<span class="t20em-chip">1d{{ruido.dado}}</span>
+			</div>
+			<div class="t20em-destaque {{#if ruido.mudou}}mudou{{/if}}">{{ruido.nome}}</div>
+			<p class="t20em-descricao">{{ruido.descricao}}</p>
+			<div class="t20em-trilha t20em-trilha-ruido">
+				{{#each niveis}}
+				<button type="button" class="t20em-passo nivel-{{id}} {{#if ativo}}ativo{{/if}}" data-action="ruido" data-nivel="{{id}}"
+					data-tooltip="{{nome}} · 1d{{dado}}" {{#unless @root.pode}}disabled{{/unless}}>
+					<span class="t20em-barra"></span>
+					<span class="t20em-rotulo">{{nome}}</span>
+				</button>
+				{{/each}}
+			</div>
+			<p class="t20em-nota">{{localize "T20EM.Ruido.Nota"}}</p>
+		</section>
+
+		{{!-- Passagem do tempo --}}
+		<section class="t20em-card t20em-tempo">
+			<div class="t20em-card-topo">
+				<h2><i class="fa-solid fa-hourglass-half"></i> {{localize "T20EM.Tempo.Titulo"}}</h2>
+				<span class="t20em-chip">{{localize "T20EM.Tempo.Cena"}} {{tempo.cena}}</span>
+			</div>
+			<div class="t20em-contagem">
+				<span class="t20em-destaque">{{tempo.segmentos}}</span>
+				<span class="t20em-de">/ {{tempo.total}} {{localize "T20EM.Tempo.Segmentos"}}</span>
+				<span class="t20em-restantes">{{localize "T20EM.Tempo.Restantes" n=tempo.restantes}}</span>
+			</div>
+			<div class="t20em-trilha t20em-trilha-tempo">
+				{{#each tempo.trilha}}
+				<button type="button" class="t20em-passo {{#if cheio}}cheio{{/if}} {{#if atual}}ativo{{/if}}" data-action="segmento" data-indice="{{indice}}"
+					{{#unless @root.pode}}disabled{{/unless}}>
+					<span class="t20em-barra"></span>
+					<span class="t20em-rotulo">{{rotulo}}</span>
+				</button>
+				{{/each}}
+			</div>
+			{{#if pode}}
+			<div class="t20em-acoes">
+				{{#each acoes}}
+				<button type="button" class="t20em-botao" data-action="avancar" data-n="{{n}}" data-tooltip="{{dica}}">{{rotulo}} <b>+{{n}}</b></button>
+				{{/each}}
+				<button type="button" class="t20em-botao t20em-icone" data-action="voltar" data-tooltip="{{localize 'T20EM.Tempo.Voltar'}}"><i class="fa-solid fa-rotate-left"></i></button>
+				{{#if isGM}}
+				<button type="button" class="t20em-botao t20em-icone" data-action="reiniciar" data-tooltip="{{localize 'T20EM.Tempo.Reiniciar'}}"><i class="fa-solid fa-arrows-rotate"></i></button>
+				{{/if}}
+			</div>
+			{{/if}}
+			<p class="t20em-nota">{{localize "T20EM.Tempo.Nota"}}</p>
+		</section>
+
+		{{!-- Encontro aleatório --}}
+		<section class="t20em-card t20em-encontro">
+			<div class="t20em-encontro-topo">
+				<svg class="t20em-dado d{{dado.numero}} {{#if ruido.mudou}}mudou{{/if}}" viewBox="0 0 48 48" aria-label="d{{dado.numero}}">
+					<path class="contorno" d="{{dado.contorno}}" />
+					{{#if dado.linhas}}<path class="linhas" d="{{dado.linhas}}" />{{/if}}
+					<text x="{{dado.texto.x}}" y="{{dado.texto.y}}" text-anchor="middle" dominant-baseline="middle">{{dado.numero}}</text>
+				</svg>
+				<div>
+					<h2>{{localize "T20EM.Encontro.Titulo"}}</h2>
+					<p class="t20em-descricao">{{localize "T20EM.Encontro.Descricao"}}</p>
+					<p class="t20em-regra">{{ruido.nome}} · 1d{{dado.numero}} · {{localize "T20EM.Encontro.Regra"}}</p>
+				</div>
+			</div>
+			<button type="button" class="t20em-rolar" data-action="rolar">
+				<i class="fa-solid fa-dice"></i> {{localize "T20EM.Encontro.Rolar"}} (1d{{dado.numero}})
+			</button>
+			<p class="t20em-ultima {{#if ultima}}{{#if ultima.encontro}}sim{{else}}nao{{/if}}{{/if}}">
+				{{#if ultima}}{{ultima.texto}}{{else}}{{localize "T20EM.Encontro.Nenhuma"}}{{/if}}
+			</p>
+		</section>
+	</div>
+
+	<footer class="t20em-rodape">{{localize "T20EM.Rodape"}}</footer>
+</div>
