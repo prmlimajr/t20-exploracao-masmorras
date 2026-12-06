@@ -17,6 +17,8 @@ Na barra de controles de Tokens (esquerda):
 - <i>masmorra</i> **Painel de exploração**: abre/fecha o painel só para você. Jogadores só veem esse botão enquanto o mestre exibe o painel.
 - <i>olho</i> **Mostrar/ocultar para todos** (mestre): abre o painel para toda a mesa, ou fecha para os jogadores.
 
+**Versão compacta**: o botão ao lado do ✕ alterna entre o painel completo e uma faixa estreita só com ícones e medidores (alto-falante + 4 barras de ruído, relógio + 6 segmentos e o dado, que rola o encontro ao ser clicado e mostra o último resultado num selo). As barras continuam clicáveis e os detalhes aparecem nas dicas ao passar o mouse. Cada usuário escolhe sua versão.
+
 O painel é arrastável pelo topo e cada usuário pode fechá-lo; a posição fica salva por cliente.
 
 Configurações: *Jogadores alteram ruído e tempo* (desligado: só o mestre altera; jogadores sempre rolam o encontro) e *Ruído volta para padrão após a rolagem*.

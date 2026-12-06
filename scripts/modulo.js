@@ -7,7 +7,8 @@ export const CFG = Object.freeze({
 	exibido: "exibido", // world: painel mostrado para todos
 	jogadoresAlteram: "jogadoresAlteram", // world: jogadores mudam ruído e tempo
 	voltarAoPadrao: "voltarAoPadrao", // world: após rolar o encontro, ruído volta para padrão
-	posicao: "posicao" // client: última posição do painel
+	posicao: "posicao", // client: última posição do painel
+	modo: "modo" // client: "completo" ou "compacto"
 });
 
 export const L = (chave, dados) =>

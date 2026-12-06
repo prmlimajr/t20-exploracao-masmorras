@@ -44,6 +44,12 @@ export function registrarConfiguracoes() {
 		type: Boolean,
 		default: true
 	});
+	game.settings.register(MODULE_ID, CFG.modo, {
+		scope: "client",
+		config: false,
+		type: String,
+		default: "completo"
+	});
 	game.settings.register(MODULE_ID, CFG.posicao, {
 		scope: "client",
 		config: false,

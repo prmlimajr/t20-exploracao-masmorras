@@ -51,7 +51,8 @@
 				"longaDica": "Ação longa: passar ou explorar uma sala, cuidados prolongados, identificar item, montar acampamento.",
 				"muitoLonga": "Muito longa",
 				"muitoLongaDica": "Ação muito longa: algumas horas ou parte do dia (uma cena inteira)."
-			}
+			},
+			"DicaCompacta": "Cena {cena} · {segmentos}/{total} segmentos"
 		},
 		"Encontro": {
 			"Titulo": "Encontro aleatório",
@@ -76,6 +77,10 @@
 			"JogadoresAlteramDica": "Permite que os jogadores mudem a categoria de ruído e marquem os segmentos (o livro sugere que um jogador controle a passagem do tempo). Desligado, só o mestre altera; os jogadores sempre podem rolar o encontro.",
 			"VoltarAoPadrao": "Ruído volta para padrão após a rolagem",
 			"VoltarAoPadraoDica": "Depois de cada rolagem de encontro a categoria volta para padrão, a menos que o grupo continue fazendo barulho (ou em silêncio)."
+		},
+		"Modo": {
+			"Compactar": "Versão compacta",
+			"Expandir": "Versão completa"
 		}
 	}
 }

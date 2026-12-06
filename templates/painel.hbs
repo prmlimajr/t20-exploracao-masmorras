@@ -1,3 +1,49 @@
+{{#if compacto}}
+<div class="t20em-painel t20em-slim nivel-{{ruido.id}}">
+	<header class="t20em-hero t20em-hero-slim" style="--t20em-imagem: url('{{imagem}}')">
+		<h1>{{localize "T20EM.Hero.Titulo"}}</h1>
+	</header>
+
+	<div class="t20em-linha">
+		{{!-- Ruído: ícone + 4 barras --}}
+		<div class="t20em-mini t20em-mini-ruido" data-tooltip="{{ruido.nome}} · 1d{{ruido.dado}}">
+			<i class="t20em-mini-icone fa-solid {{ruido.icone}} {{#if ruido.mudou}}mudou{{/if}}"></i>
+			<div class="t20em-trilha t20em-trilha-ruido">
+				{{#each niveis}}
+				<button type="button" class="t20em-passo nivel-{{id}} {{#if ativo}}ativo{{/if}}" data-action="ruido" data-nivel="{{id}}"
+					data-tooltip="{{nome}} · 1d{{dado}}" aria-label="{{nome}}" {{#unless @root.pode}}disabled{{/unless}}>
+					<span class="t20em-barra"></span>
+				</button>
+				{{/each}}
+			</div>
+		</div>
+
+		{{!-- Tempo: relógio + 6 barras --}}
+		<div class="t20em-mini t20em-mini-tempo">
+			<i class="t20em-mini-icone fa-regular fa-clock" data-tooltip="{{tempo.dica}}"></i>
+			<div class="t20em-trilha t20em-trilha-tempo">
+				{{#each tempo.trilha}}
+				<button type="button" class="t20em-passo {{#if cheio}}cheio{{/if}} {{#if atual}}ativo{{/if}}" data-action="segmento" data-indice="{{indice}}"
+					data-tooltip="{{rotulo}}" aria-label="{{rotulo}}" {{#unless @root.pode}}disabled{{/unless}}>
+					<span class="t20em-barra"></span>
+				</button>
+				{{/each}}
+			</div>
+		</div>
+
+		{{!-- Encontro: o próprio dado rola --}}
+		<button type="button" class="t20em-mini-dado" data-action="rolar"
+			data-tooltip="{{localize 'T20EM.Encontro.Rolar'}} (1d{{dado.numero}}){{#if ultima}}<br>{{ultima.texto}}{{/if}}">
+			<svg class="t20em-dado d{{dado.numero}} {{#if ruido.mudou}}mudou{{/if}}" viewBox="0 0 48 48" aria-label="d{{dado.numero}}">
+				<path class="contorno" d="{{dado.contorno}}" />
+				{{#if dado.linhas}}<path class="linhas" d="{{dado.linhas}}" />{{/if}}
+				<text x="{{dado.texto.x}}" y="{{dado.texto.y}}" text-anchor="middle" dominant-baseline="middle">{{dado.numero}}</text>
+			</svg>
+			{{#if ultima}}<span class="t20em-selo {{#if ultima.encontro}}sim{{/if}}">{{ultima.total}}</span>{{/if}}
+		</button>
+	</div>
+</div>
+{{else}}
 <div class="t20em-painel nivel-{{ruido.id}}">
 	<header class="t20em-hero" style="--t20em-imagem: url('{{imagem}}')">
 		<p class="t20em-sobretitulo">{{localize "T20EM.Hero.Sobretitulo"}}</p>
@@ -85,3 +131,4 @@
 
 	<footer class="t20em-rodape">{{localize "T20EM.Rodape"}}</footer>
 </div>
+{{/if}}

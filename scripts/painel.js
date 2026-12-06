@@ -36,6 +36,19 @@ const FORMAS = {
 
 const dois = (n) => String(n).padStart(2, "0");
 
+/** Largura do painel em cada modo. */
+const LARGURA = { completo: 380, compacto: 460 };
+
+/** Ícone do alto-falante conforme o ruído (modo compacto). */
+const ICONE_RUIDO = {
+	silencioso: "fa-volume-off",
+	padrao: "fa-volume-low",
+	barulhento: "fa-volume-high",
+	estrondoso: "fa-burst"
+};
+
+const modoAtual = () => (game.settings.get(MODULE_ID, CFG.modo) === "compacto" ? "compacto" : "completo");
+
 export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) {
 	static #atual = null;
 
@@ -56,7 +69,8 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 			avancar: PainelExploracao.#aoAvancar,
 			voltar: PainelExploracao.#aoVoltar,
 			reiniciar: PainelExploracao.#aoReiniciar,
-			rolar: PainelExploracao.#aoRolar
+			rolar: PainelExploracao.#aoRolar,
+			alternarModo: PainelExploracao.#aoAlternarModo
 		}
 	};
 
@@ -87,7 +101,7 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 
 	constructor(options = {}) {
 		const salva = game.settings.get(MODULE_ID, CFG.posicao) ?? {};
-		const position = {};
+		const position = { width: LARGURA[modoAtual()] };
 		if (Number.isFinite(salva.left)) position.left = Math.min(Math.max(0, salva.left), window.innerWidth - 200);
 		if (Number.isFinite(salva.top)) position.top = Math.min(Math.max(0, salva.top), window.innerHeight - 120);
 		super(foundry.utils.mergeObject({ position }, options));
@@ -103,6 +117,7 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 
 		return {
 			imagem: caminho("assets/masmorra.jpg"),
+			compacto: modoAtual() === "compacto",
 			pode,
 			isGM: game.user.isGM,
 			ruido: {
@@ -110,6 +125,7 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 				nome: L(`Niveis.${atual.id}.Nome`),
 				descricao: L(`Niveis.${atual.id}.Descricao`),
 				dado: atual.dado,
+				icone: ICONE_RUIDO[atual.id],
 				mudou: this.ruidoAnterior !== null && this.ruidoAnterior !== atual.id
 			},
 			niveis: R.NIVEIS.map((n) => ({
@@ -123,6 +139,11 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 				segmentos: dois(estado.segmentos),
 				total: dois(R.SEGMENTOS_POR_CENA),
 				restantes: R.SEGMENTOS_POR_CENA - estado.segmentos,
+				dica: L("Tempo.DicaCompacta", {
+					cena: dois(estado.cena),
+					segmentos: dois(estado.segmentos),
+					total: dois(R.SEGMENTOS_POR_CENA)
+				}),
 				trilha: Array.from({ length: R.SEGMENTOS_POR_CENA }, (_, i) => ({
 					indice: i + 1,
 					rotulo: dois(i + 1),
@@ -143,15 +164,40 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 							dado: ultima.dado,
 							usuario: ultima.usuario ?? "—"
 						}),
-						encontro: ultima.encontro
+						encontro: ultima.encontro,
+						total: ultima.total
 					}
 				: null
 		};
 	}
 
+	/** Botão de alternar modo no cabeçalho, ao lado do fechar. */
+	async _renderFrame(options) {
+		const frame = await super._renderFrame(options);
+		const fechar = frame.querySelector('.window-header [data-action="close"]');
+		if (fechar) {
+			const botao = document.createElement("button");
+			botao.type = "button";
+			botao.className = "header-control icon fa-solid t20em-modo";
+			botao.dataset.action = "alternarModo";
+			fechar.before(botao);
+		}
+		return frame;
+	}
+
 	_onRender(context, options) {
 		super._onRender?.(context, options);
 		this.ruidoAnterior = context.ruido.id;
+		const compacto = context.compacto;
+		this.element.classList.toggle("t20em-compacto", compacto);
+		const botao = this.element.querySelector(".t20em-modo");
+		if (botao) {
+			botao.classList.toggle("fa-down-left-and-up-right-to-center", !compacto);
+			botao.classList.toggle("fa-up-right-and-down-left-from-center", compacto);
+			const dica = L(compacto ? "Modo.Expandir" : "Modo.Compactar");
+			botao.dataset.tooltip = dica;
+			botao.setAttribute("aria-label", dica);
+		}
 	}
 
 	setPosition(position) {
@@ -199,6 +245,12 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 			content: `<p>${L("Tempo.ReiniciarConfirma")}</p>`
 		});
 		if (ok) pedir("tempo", { tipo: "reiniciar" });
+	}
+
+	static async #aoAlternarModo() {
+		const novo = modoAtual() === "compacto" ? "completo" : "compacto";
+		await game.settings.set(MODULE_ID, CFG.modo, novo);
+		await this.render({ position: { width: LARGURA[novo], height: "auto" } });
 	}
 
 	static async #aoRolar(_ev, alvo) {
