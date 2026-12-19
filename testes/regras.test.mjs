@@ -54,6 +54,34 @@ const testes = {
 		const mantem = R.registrarRolagem({ ruido: "silencioso" }, { total: 5, dado: 8, ruido: "silencioso" }, { voltarAoPadrao: false });
 		assert.equal(mantem.ruido, "silencioso");
 		assert.equal(mantem.ultima.encontro, false);
+	},
+	"jogador só rola com a liberação do mestre, que vale uma rolagem"() {
+		assert.equal(R.normalizar({}).liberada, false);
+		assert.equal(R.podeRolar({}, false), false);
+		assert.equal(R.podeRolar({}, true), true);
+		const liberada = R.definirLiberada({}, true);
+		assert.equal(R.podeRolar(liberada, false), true);
+		const depois = R.registrarRolagem(liberada, { total: 3, dado: 6, ruido: "padrao" });
+		assert.equal(depois.liberada, false);
+		const doMestre = R.registrarRolagem(liberada, { total: 3, dado: 6, ruido: "padrao" }, { porMestre: true });
+		assert.equal(doMestre.liberada, true);
+	},
+	"dois jogadores clicam juntos: só o primeiro recebe a vez"() {
+		const liberada = R.definirLiberada({}, true);
+		const a = R.concederVez(liberada, "jogadorA");
+		assert.equal(a.ok, true);
+		assert.equal(a.estado.liberada, false);
+		const b = R.concederVez(a.estado, "jogadorB");
+		assert.equal(b.ok, false);
+		assert.equal(b.estado.vez, "jogadorA");
+		assert.equal(R.podeRegistrar(a.estado, "jogadorA", false), true);
+		assert.equal(R.podeRegistrar(a.estado, "jogadorB", false), false);
+		assert.equal(R.podeRegistrar(a.estado, "mestre", true), true);
+		const depois = R.registrarRolagem(a.estado, { total: 1, dado: 6, ruido: "padrao" });
+		assert.equal(depois.vez, null);
+		assert.equal(R.podeRegistrar(depois, "jogadorA", false), false);
+		// nova liberação zera a vez pendente (jogador que caiu antes de rolar)
+		assert.equal(R.definirLiberada(a.estado, true).vez, null);
 	}
 };
 

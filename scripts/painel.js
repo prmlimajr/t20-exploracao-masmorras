@@ -5,7 +5,7 @@
  */
 import { MODULE_ID, CFG, L, caminho } from "./modulo.js";
 import * as R from "./regras.js";
-import { lerEstado, podeAlterar, pedir, rolarEncontro } from "./estado.js";
+import { lerEstado, liberarRolagem, podeAlterar, pedir, rolarEncontro } from "./estado.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -70,6 +70,7 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 			voltar: PainelExploracao.#aoVoltar,
 			reiniciar: PainelExploracao.#aoReiniciar,
 			rolar: PainelExploracao.#aoRolar,
+			liberar: PainelExploracao.#aoLiberar,
 			alternarModo: PainelExploracao.#aoAlternarModo
 		}
 	};
@@ -120,6 +121,8 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 			compacto: modoAtual() === "compacto",
 			pode,
 			isGM: game.user.isGM,
+			liberada: estado.liberada,
+			podeRolar: R.podeRolar(estado, game.user.isGM),
 			ruido: {
 				id: atual.id,
 				nome: L(`Niveis.${atual.id}.Nome`),
@@ -253,7 +256,12 @@ export class PainelExploracao extends HandlebarsApplicationMixin(ApplicationV2) 
 		await this.render({ position: { width: LARGURA[novo], height: "auto" } });
 	}
 
+	static async #aoLiberar() {
+		await liberarRolagem(!lerEstado().liberada);
+	}
+
 	static async #aoRolar(_ev, alvo) {
+		if (!R.podeRolar(lerEstado(), game.user.isGM)) return;
 		alvo.disabled = true;
 		this.element.querySelector(".t20em-dado")?.classList.add("rolando");
 		try {

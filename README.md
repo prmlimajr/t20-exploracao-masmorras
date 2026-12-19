@@ -9,6 +9,7 @@ Uso pessoal: Tormenta20 e os textos dos livros são da Jambô Editora. Não comp
 - **Ruídos & barulho**: categoria do grupo (Silencioso d8, Padrão d6, Barulhento d4, Estrondoso d3). O ícone do dado muda de forma conforme a categoria.
 - **Passagem do tempo**: 6 segmentos por cena; ações Curta (+1), Longa (+2) e Muito longa (+6). Clique numa barra para marcar até ela; ao completar 6, o chat avisa que a cena passou (efeitos de cena terminam, fontes de luz se apagam).
 - **Encontro aleatório**: rola o dado da categoria atual no chat (resultado 1 = encontro). Por padrão o ruído volta para Padrão depois da rolagem (configurável).
+- **Rolagem liberada pelo mestre**: os jogadores só rolam o encontro depois que o mestre clica em *Liberar rolagem para os jogadores* (no modo compacto, o cadeado ao lado do dado). Cada liberação vale uma rolagem: o primeiro jogador que rolar a usa, e o dado volta a ficar travado. O mestre rola quando quiser, sem gastar a liberação. Os jogadores recebem um aviso quando a rolagem é liberada.
 
 ## Controles
 
@@ -21,7 +22,7 @@ Na barra de controles de Tokens (esquerda):
 
 O painel é arrastável pelo topo e cada usuário pode fechá-lo; a posição fica salva por cliente.
 
-Configurações: *Jogadores alteram ruído e tempo* (desligado: só o mestre altera; jogadores sempre rolam o encontro) e *Ruído volta para padrão após a rolagem*.
+Configurações: *Jogadores alteram ruído e tempo* (desligado: só o mestre altera) e *Ruído volta para padrão após a rolagem*.
 
 API: `game.modules.get("t20-exploracao-masmorras").api` (`abrir`, `fechar`, `mostrarParaTodos`, `ocultarParaTodos`, `rolarEncontro`, `estado`).
 

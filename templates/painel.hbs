@@ -32,15 +32,22 @@
 		</div>
 
 		{{!-- Encontro: o próprio dado rola --}}
-		<button type="button" class="t20em-mini-dado" data-action="rolar"
-			data-tooltip="{{localize 'T20EM.Encontro.Rolar'}} (1d{{dado.numero}}){{#if ultima}}<br>{{ultima.texto}}{{/if}}">
+		<button type="button" class="t20em-mini-dado {{#if liberada}}liberada{{/if}}" data-action="rolar" {{#unless podeRolar}}disabled{{/unless}}
+			data-tooltip="{{#if podeRolar}}{{localize 'T20EM.Encontro.Rolar'}} (1d{{dado.numero}}){{else}}{{localize 'T20EM.Encontro.Aguardando'}}{{/if}}{{#if ultima}}<br>{{ultima.texto}}{{/if}}">
 			<svg class="t20em-dado d{{dado.numero}} {{#if ruido.mudou}}mudou{{/if}}" viewBox="0 0 48 48" aria-label="d{{dado.numero}}">
 				<path class="contorno" d="{{dado.contorno}}" />
 				{{#if dado.linhas}}<path class="linhas" d="{{dado.linhas}}" />{{/if}}
 				<text x="{{dado.texto.x}}" y="{{dado.texto.y}}" text-anchor="middle" dominant-baseline="middle">{{dado.numero}}</text>
 			</svg>
 			{{#if ultima}}<span class="t20em-selo {{#if ultima.encontro}}sim{{/if}}">{{ultima.total}}</span>{{/if}}
+			{{#unless podeRolar}}<i class="t20em-cadeado fa-solid fa-lock"></i>{{/unless}}
 		</button>
+		{{#if isGM}}
+		<button type="button" class="t20em-mini-liberar {{#if liberada}}ativo{{/if}}" data-action="liberar"
+			data-tooltip="{{#if liberada}}{{localize 'T20EM.Encontro.Bloquear'}}{{else}}{{localize 'T20EM.Encontro.Liberar'}}{{/if}}">
+			<i class="fa-solid {{#if liberada}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+		</button>
+		{{/if}}
 	</div>
 </div>
 {{else}}
@@ -120,9 +127,20 @@
 					<p class="t20em-regra">{{ruido.nome}} · 1d{{dado.numero}} · {{localize "T20EM.Encontro.Regra"}}</p>
 				</div>
 			</div>
-			<button type="button" class="t20em-rolar" data-action="rolar">
+			{{#if podeRolar}}
+			<button type="button" class="t20em-rolar {{#if liberada}}{{#unless isGM}}liberada{{/unless}}{{/if}}" data-action="rolar">
 				<i class="fa-solid fa-dice"></i> {{localize "T20EM.Encontro.Rolar"}} (1d{{dado.numero}})
 			</button>
+			{{else}}
+			<button type="button" class="t20em-rolar" disabled>
+				<i class="fa-solid fa-lock"></i> {{localize "T20EM.Encontro.Aguardando"}}
+			</button>
+			{{/if}}
+			{{#if isGM}}
+			<button type="button" class="t20em-botao t20em-liberar {{#if liberada}}ativo{{/if}}" data-action="liberar">
+				{{#if liberada}}<i class="fa-solid fa-lock-open"></i> {{localize "T20EM.Encontro.Liberada"}}{{else}}<i class="fa-solid fa-lock"></i> {{localize "T20EM.Encontro.Liberar"}}{{/if}}
+			</button>
+			{{/if}}
 			<p class="t20em-ultima {{#if ultima}}{{#if ultima.encontro}}sim{{else}}nao{{/if}}{{/if}}">
 				{{#if ultima}}{{ultima.texto}}{{else}}{{localize "T20EM.Encontro.Nenhuma"}}{{/if}}
 			</p>

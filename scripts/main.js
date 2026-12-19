@@ -67,12 +67,23 @@ function sincronizarExibicao(valor = exibido()) {
 	else if (!game.user.isGM) PainelExploracao.fechar();
 }
 
+/** Avisa os jogadores quando o mestre libera a rolagem de encontro. */
+let estavaLiberada = null;
+function avisarLiberacao(estado) {
+	const agora = !!estado?.liberada;
+	if (agora && estavaLiberada === false && !game.user.isGM) ui.notifications.info(L("Encontro.AvisoLiberada"));
+	estavaLiberada = agora;
+}
+
 /* ---------------- Hooks ---------------- */
 
 Hooks.once("init", () => {
 	registrarConfiguracoes();
 	Hooks.on("getSceneControlButtons", adicionarControles);
-	Hooks.on(HOOK_ESTADO, () => PainelExploracao.atualizar());
+	Hooks.on(HOOK_ESTADO, (estado) => {
+		PainelExploracao.atualizar();
+		avisarLiberacao(estado);
+	});
 	Hooks.on(HOOK_EXIBIDO, (valor) => {
 		sincronizarExibicao(valor);
 		redesenharControles();
@@ -91,6 +102,7 @@ Hooks.once("ready", () => {
 		rolarEncontro,
 		estado: lerEstado
 	};
+	estavaLiberada = lerEstado().liberada;
 	sincronizarExibicao();
 	log("pronto");
 });

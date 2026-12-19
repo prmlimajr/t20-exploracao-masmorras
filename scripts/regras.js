@@ -4,6 +4,8 @@
  *
  * - Ruído: quatro categorias que mudam o dado de encontro (d8, d6, d4, d3); resultado 1 = encontro.
  * - Tempo: cada cena dura 6 segmentos; ações curta (+1), longa (+2) e muito longa (+6).
+ * - Encontro: os jogadores só rolam quando o mestre libera; cada liberação vale uma rolagem.
+ *   Quem clica primeiro recebe a vez (o mestre atende um pedido por vez) e só ele rola.
  */
 
 export const SEGMENTOS_POR_CENA = 6;
@@ -26,7 +28,7 @@ export function nivel(id) {
 }
 
 export function estadoInicial() {
-	return { ruido: NIVEL_PADRAO, segmentos: 0, cena: 1, ultima: null };
+	return { ruido: NIVEL_PADRAO, segmentos: 0, cena: 1, ultima: null, liberada: false, vez: null };
 }
 
 /** Corrige um estado vindo das configurações (campos ausentes ou fora da faixa). */
@@ -37,6 +39,8 @@ export function normalizar(bruto) {
 	e.segmentos = Math.min(SEGMENTOS_POR_CENA - 1, Math.max(0, Math.trunc(Number(e.segmentos) || 0)));
 	e.cena = Math.max(1, Math.trunc(Number(e.cena) || 1));
 	e.ultima = e.ultima && typeof e.ultima === "object" ? e.ultima : null;
+	e.liberada = e.liberada === true;
+	e.vez = typeof e.vez === "string" && e.vez ? e.vez : null;
 	return e;
 }
 
@@ -83,12 +87,41 @@ export function haEncontro(total) {
 	return Number(total) === 1;
 }
 
+/** Mestre libera (ou bloqueia) a rolagem de encontro para os jogadores. */
+export function definirLiberada(estado, valor) {
+	return { ...normalizar(estado), liberada: !!valor, vez: null };
+}
+
+/**
+ * Um jogador pede a vez de rolar. Só o primeiro pedido com a rolagem liberada leva: a liberação
+ * acaba ali e a vez fica com ele (os outros recebem ok = false).
+ * @returns {{estado: object, ok: boolean}}
+ */
+export function concederVez(estado, userId) {
+	const e = normalizar(estado);
+	if (!e.liberada || !userId) return { estado: e, ok: false };
+	return { estado: { ...e, liberada: false, vez: userId }, ok: true };
+}
+
+/** A rolagem deste usuário conta? O mestre sempre; o jogador só se a vez for dele. */
+export function podeRegistrar(estado, userId, ehMestre) {
+	return !!ehMestre || (!!userId && normalizar(estado).vez === userId);
+}
+
+/** Quem pode rolar o encontro agora: o mestre sempre; jogadores só com a rolagem liberada. */
+export function podeRolar(estado, ehMestre) {
+	return !!ehMestre || normalizar(estado).liberada;
+}
+
 /**
  * Registra uma rolagem de encontro. Depois dela a categoria volta para padrão
- * (a menos que o grupo continue fazendo barulho), se `voltarAoPadrao`.
+ * (a menos que o grupo continue fazendo barulho), se `voltarAoPadrao`. A rolagem de um jogador
+ * encerra a vez dele (e a liberação); a do mestre não mexe em nenhuma das duas.
  */
-export function registrarRolagem(estado, { total, dado, ruido, usuario = null }, { voltarAoPadrao = true } = {}) {
+export function registrarRolagem(estado, { total, dado, ruido, usuario = null }, { voltarAoPadrao = true, porMestre = false } = {}) {
 	const e = normalizar(estado);
 	const ultima = { total: Number(total), dado: Number(dado), ruido: nivel(ruido).id, encontro: haEncontro(total), usuario };
-	return { ...e, ultima, ruido: voltarAoPadrao ? NIVEL_PADRAO : e.ruido };
+	const ruidoDepois = voltarAoPadrao ? NIVEL_PADRAO : e.ruido;
+	if (porMestre) return { ...e, ultima, ruido: ruidoDepois };
+	return { ...e, ultima, ruido: ruidoDepois, liberada: false, vez: null };
 }

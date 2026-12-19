@@ -61,7 +61,15 @@
 			"Rolar": "Rolar encontro",
 			"Nenhuma": "Nenhuma rolagem neste local.",
 			"UltimaSim": "Última: {total} em 1d{dado} ({usuario}) · encontro!",
-			"UltimaNao": "Última: {total} em 1d{dado} ({usuario}) · sem encontro."
+			"UltimaNao": "Última: {total} em 1d{dado} ({usuario}) · sem encontro.",
+			"Aguardando": "Aguardando o mestre liberar a rolagem",
+			"Bloqueada": "O mestre ainda não liberou a rolagem de encontro.",
+			"Liberar": "Liberar rolagem para os jogadores",
+			"Bloquear": "Bloquear a rolagem dos jogadores",
+			"Liberada": "Rolagem liberada (clique para bloquear)",
+			"AvisoLiberada": "O mestre liberou a rolagem de encontro.",
+			"OutroRolou": "Outro jogador já está rolando o encontro.",
+			"SemResposta": "O mestre não respondeu. Tente de novo."
 		},
 		"Chat": {
 			"RolagemTitulo": "Rolagem de encontro",
@@ -74,7 +82,7 @@
 		},
 		"Config": {
 			"JogadoresAlteram": "Jogadores alteram ruído e tempo",
-			"JogadoresAlteramDica": "Permite que os jogadores mudem a categoria de ruído e marquem os segmentos (o livro sugere que um jogador controle a passagem do tempo). Desligado, só o mestre altera; os jogadores sempre podem rolar o encontro.",
+			"JogadoresAlteramDica": "Permite que os jogadores mudem a categoria de ruído e marquem os segmentos (o livro sugere que um jogador controle a passagem do tempo). Desligado, só o mestre altera. A rolagem de encontro dos jogadores depende sempre da liberação do mestre.",
 			"VoltarAoPadrao": "Ruído volta para padrão após a rolagem",
 			"VoltarAoPadraoDica": "Depois de cada rolagem de encontro a categoria volta para padrão, a menos que o grupo continue fazendo barulho (ou em silêncio)."
 		},
